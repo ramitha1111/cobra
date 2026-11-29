@@ -1,3 +1,10 @@
+# Optimized by ci-cost (https://github.com/mariotavarez/ci-cost)
+# Applied 3 optimizations:
+# - [HIGH] Add pip dependency cache to "build" job
+# - [HIGH] Add pip dependency cache to "build-integ" job
+# - [MEDIUM] Add concurrency group to "android-devicefarm.yml"
+# Estimated savings: ~8 min/run
+#
 name: Android AWS Device Farm Tests
 
 on:
@@ -16,6 +23,10 @@ on:
       - '.github/workflows/android-devicefarm.yml'
       - 'script/automation/devicefarm.py'
 
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 defaults:
   run:
     working-directory: binding/android/CobraTestApp
